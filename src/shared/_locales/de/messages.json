@@ -33,6 +33,10 @@
     "message": "Domain als geringes Risiko einstufen",
     "description": "Add domain to list of trusted domains"
   },
+  "removeAsTrusted": {
+    "message": "Domain als geringes Risiko entfernen",
+    "description": "Remove domain to list of trusted domains"
+  },
 
   "googleCheck": {
     "message": "Überprüfe Domain mit google.de",
