@@ -23,10 +23,31 @@ const LAST_PAGE = pages.length - 1;
 
 // State
 let activePageIndex = 0;
+let tutorialCompleted = false;
+
+
+/**
+ * Checks if the tutorial has been completed at least once.
+ */
+async function loadCompletedState() {
+    const result = await browser.storage.sync.get("tutorialCompleted");
+    tutorialCompleted = result.tutorialCompleted === true;
+}
+
+
+/**
+ * Marks the tutorial as at least completed once.
+ */
+async function markTutorialCompleted() {
+    if (tutorialCompleted) return;
+    tutorialCompleted = true;
+    await browser.storage.sync.set({ tutorialCompleted: true });
+}
 
 
 // DOM ready
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
+    await loadCompletedState();
 
     // overview bubble clicks
     document.querySelectorAll(".overview-case").forEach((btn) => {
@@ -93,10 +114,20 @@ function updateOverview() {
         btn.setAttribute("aria-current", isActive ? "step" : "false");
     });
 
+    const isFirstPage = activePageIndex === 0;
     const isLastPage = activePageIndex === LAST_PAGE;
-    const finishBtn = document.getElementById("finish");
-    finishBtn.classList.toggle("disabled", !isLastPage);
-    finishBtn.setAttribute("aria-disabled", String(!isLastPage));
+
+    if (isLastPage) markTutorialCompleted();
+
+    setButtonDisabled("prev", isFirstPage);
+    setButtonDisabled("next", isLastPage);
+    setButtonDisabled("finish", !(isLastPage || tutorialCompleted));
+}
+
+function setButtonDisabled(buttonId, disabled) {
+    const btn = document.getElementById(buttonId);
+    btn.classList.toggle("disabled", disabled);
+    btn.setAttribute("aria-disabled", String(disabled));
 }
 
 // hide all pages except the selected page
@@ -117,6 +148,7 @@ function init() {
     setInnerHTML("welcome-title", "welcome_title");
     setInnerHTML("introduction-txt", "introduction_txt");
     setInnerHTML("introduction-txt-2", "introduction_txt_2");
+    setInnerHTML("introduction-txt-3", "introduction_txt_3");
 
     // explanation page
     setInnerHTML("explanation-title", "explanation_title");
@@ -184,7 +216,7 @@ function init() {
     let lang = browser.i18n.getUILanguage().substring(0, 2);
     if (lang !== "de") lang = "en";
     setImage("green-case-showcase-one-img", `img/examples/${lang}/green_case_one_ebay_${lang}.svg`);
-    setImage("green-case-showcase-two-img", `img/examples/${lang}/green_case_two_paypal_${lang}.svg`);
+    setImage("green-case-showcase-two-img", `img/examples/${lang}/green_case_two_mozilla_${lang}.svg`);
     setImage("grey-case-showcase-one-img", `img/examples/${lang}/grey_case_one_${lang}.svg`);
     setImage("grey-case-showcase-two-img", `img/examples/${lang}/grey_case_two_${lang}.svg`);
     setImage("warning-grey-case-showcase-one-img", `img/examples/${lang}/warning_grey_case_one_${lang}.svg`);
@@ -205,7 +237,7 @@ function setInnerHTML(elementId, msgKey) {
     if (!el) return;
 
     while (el.firstChild) el.removeChild(el.firstChild);
-    el.appendChild(Utils.parseLimitedMarkup(getMsg(msgKey)));
+    el.appendChild(parseLimitedMarkup(getMsg(msgKey)));
 }
 
 function setImage(id, path) {

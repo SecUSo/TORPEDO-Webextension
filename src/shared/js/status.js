@@ -1,154 +1,178 @@
 /**
- * Determines the security status of the current ``torpedo.url`` based on the settings stored in the ``storage``.
- *
- * @returns {Promise<string|string>} A string representing the security status (e.g., T1, T2, ...)
+ * Resolves referrers and redirects for ``urlObj`` first, then evaluates the security status of the FINAL url.
+ * @returns {Promise<{status: string, urlObj: URL, domain: string, redirectPending: boolean, redirectFailed: boolean}>}
  */
-async function getSecurityStatus(storage) {
-    torpedo.countRedirect = 0;
-    let referrerURL = matchReferrer(torpedo.url, storage);
+async function getSecurityStatus(targetElement, urlObj, storage, { forceRedirect = false } = {}) {
+    const resolved = await resolveTarget(urlObj, storage, forceRedirect);
+    const domain = Torpedo.extractDomain(resolved.urlObj.hostname);
 
-    while (referrerURL !== "<NO_RESOLVED_REFERRER>") {
+    let status;
+    let checks = {};
+
+    if (resolved.redirectPending) {
+        status = storage.privacyModeActivated ? "URLnachErmittelnButton2" : "URLnachErmittelnButtonPrivacyMode";
+    } else {
+        ({ status, checks } = evaluateDomain(targetElement, domain, resolved.referrerHops, storage));
+    }
+
+    debugLog("Security Evaluation Complete:", {
+        finalUrl: resolved.urlObj.href,
+        status,
+        referrerHops: resolved.referrerHops,
+        redirectPending: resolved.redirectPending,
+        redirectFailed: resolved.redirectFailed,
+        ...checks
+    });
+
+    return {
+        status,
+        urlObj: resolved.urlObj,
+        domain,
+        redirectPending: resolved.redirectPending,
+        redirectFailed: resolved.redirectFailed
+    };
+}
+
+
+/**
+ * Follows referrers and redirects services until a final URL is reached. Referrers are resolved locally;
+ * redirect services are resolved via the background script, unless privacy mode is active (then only
+ * when ``forceRedirect`` is set).
+ * @returns {Promise<{urlObj: URL, referrerHops: number, redirectPending: boolean, redirectFailed: boolean}>}
+ */
+async function resolveTarget(startUrlObj, storage, forceRedirect) {
+    let urlObj = startUrlObj;
+    let referrerHops = 0;
+    const done = (redirectPending, redirectFailed) => ({ urlObj, referrerHops, redirectPending, redirectFailed });
+
+    let keepResolving = true;
+    while (keepResolving) {
+        // Check for referrer
+        const referrerRaw = matchReferrer(urlObj.href, storage);
+        if (referrerRaw !== "<NO_RESOLVED_REFERRER>") {
+            let next = null;
+            try {
+                next = new URL(referrerRaw);
+            } catch (e) { }
+
+            if (next) {
+                urlObj = next;
+                referrerHops++;
+                continue;
+            }
+        }
+
+        // return if no referrer, nor redirect
+        if (!(await isRedirect(Torpedo.extractDomain(urlObj.hostname)))) {
+            return done(false, false);
+        }
+
+        // from here on, we have a redirect
+        if (storage.privacyModeActivated && !forceRedirect) {
+            return done(true, false);
+        }
+
+        let next = null;
         try {
-            const urlObject = new URL(referrerURL);
-            torpedo.setNewUrl(urlObject);
+            const redirectResult = await browser.runtime.sendMessage({ name: "redirect", url: urlObj.href });
+            next = new URL(redirectResult);
         } catch (e) { }
-
-        referrerURL = matchReferrer(torpedo.url, storage);
-        torpedo.countRedirect++;
-    }
-
-    if (await isRedirect(torpedo.domain)) {
-
-        if (!storage.privacyModeActivated) {
-            await resolveRedirect();
-            return "URLnachErmittelnButtonPrivacyMode";
+        if (!next) {
+            return done(true, true);
         }
 
-        return "URLnachErmittelnButton2";
+        urlObj = next;
+    }
+}
+
+
+/**
+ * Pure evaluation of an already resolved domain.
+ * @returns {{status: string, checks: Object}}
+ */
+function evaluateDomain(targetElement, domain, referrerHops, storage) {
+    if (storage.trustedListActivated && storage.trustedDomains.includes(domain)) {
+        return { status: "T1", checks: {} };
+    }
+    if (storage.userDefinedDomains.includes(domain)) {
+        return { status: "T2", checks: {} };
     }
 
-    if (inTrusted(torpedo.domain, storage)) return "T1";
-    if (inUserList(torpedo.domain, storage)) return "T2";
-
-    let tooltipWarning;
-    if (torpedo.target.getAttribute("title")) {
+    let tooltipWarning = false;
+    const titleAttr = targetElement.getAttribute("title");
+    if (titleAttr) {
         try {
-            const externalTooltipUrlObject = new URL(torpedo.target.getAttribute("title"));
-            tooltipWarning = !Utils.isDomainMatch(torpedo.domain, externalTooltipUrlObject.hostname);
+            const externalUrlObj = new URL(titleAttr);
+            tooltipWarning = !(domain === Torpedo.extractDomain(externalUrlObj.hostname));
 
-        } catch (e) {
-            tooltipWarning = false;
-        }
+        } catch (e) { }
+    }
+    const checks = {
+        tooltipWarning: tooltipWarning,
+        mixedScript: isMixedScript(domain),
+        invisibleChar: hasInvisibleChar(domain),
+        isIp: isIPv4(domain)
+    };
 
-    } else {
-        tooltipWarning = false;
+    if (Object.values(checks).some(Boolean)) {
+        return { status: "T32", checks };
     }
 
-    const mixedScript = isMixedScript(torpedo.domain);
-    // const invisibleChar = hasInvisibleChar(torpedo.domain);
+    checks.visualMismatch = isVisualMismatch(domain, targetElement);
 
-    if (tooltipWarning || mixedScript || isIP(torpedo.domain)) {
-        return "T32";
-    }
-
-    if (torpedo.countRedirect === 0) {
-        return isMismatch(torpedo.domain) ? "T32" : "T31";
-
-    } else {
-        return storage.redirectModeActivated && !isMismatch(torpedo.domain) ? "T31" : "T32";
-    }
+    // Redirected links are only safe if the user allows it and the visible text does not contradict the target.
+    const redirectsOk = referrerHops === 0 || storage.redirectModeActivated;
+    return { status: !checks.visualMismatch && redirectsOk ? "T31" : "T32", checks };
 }
 
 
 /**
- * Checks if the ``url`` is a known redirect URL.
- *
- * @returns {Promise<boolean>} A boolean indicating whether it is or not
+ * Checks for a visual mismatch between the underlying domain and the text displayed to the user.
+ * @returns {boolean} - True if there is a deceptive mismatch, false otherwise.
  */
-async function isRedirect(url) {
+function isVisualMismatch(domain, targetElement) {
+    const text = targetElement.innerText.trim();
+    let urlObject;
+
     try {
-        const { redirectDomains = [] } = await browser.storage.sync.get("redirectDomains");
-        return redirectDomains.some(domain => domain.includes(url));
-    } catch (e) { }
-}
-
-
-/**
- * Checks for a mismatch between the ``domain`` and the link text (``torpedo.target.innerText``).
- *
- * @returns {boolean} A boolean indicating whether it is or not
- */
-function isMismatch(domain) {
-    try {
-        let displayedLinkText = torpedo.target.innerText;
-        const urlObject = new URL(displayedLinkText);
-        const displayedDomain = torpedo.extractDomain(urlObject.hostname);
-
-        return displayedDomain !== domain;
+        urlObject = new URL(text);
 
     } catch (e) {
-        return false;
+        if (/\s/.test(text) || !text.includes(".")) {
+            return false;
+        }
+
+        try {
+            urlObject = new URL(`https://${text}`);
+        } catch (e) {
+            return false;
+        }
+
+        if (!Torpedo.publicSuffixList.getDomain(urlObject.hostname)) {
+            return false;
+        }
     }
+
+    return Torpedo.extractDomain(urlObject.hostname) !== domain;
 }
 
 
 /**
- * Checks if the ``domain`` is in the trusted list, based on the ``storage``.
- *
- * @returns {boolean|*|boolean} A boolean indicating whether it is or not
- */
-function inTrusted(domain, storage) {
-    return storage.trustedListActivated && storage.trustedDomains?.some(d => d.includes(domain));
-}
-
-
-/**
- * Checks if the ``domain`` is in the user-defined list, based on the ``storage``.
- *
- * @returns {boolean|*|boolean} A boolean indicating whether it is or not
- */
-function inUserList(url, storage) {
-    return storage.userDefinedDomains?.some(d => d.includes(url));
-}
-
-
-const IPV4_REGEX = new RegExp(
-    /^((25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\.){3}(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])$/
-);
-
-
-/**
- * Checks if the ``address`` is a valid IPv4 address.
- *
- * @returns {boolean} A boolean indicating whether it is or not
- */
-function isIP(address) {
-    return IPV4_REGEX.test(address);
-}
-
-
-/**
- * Checks if the ``domain`` has invisible characters.
- *
- * @returns {boolean} A boolean indicating whether it is or not
+ * Inspects a domain name for hodden or invisible Unicode characters.
+ * @returns {boolean} - True if invisible formatiing characters are found.
  */
 function hasInvisibleChar(domain) {
     try {
         domain = decodeURIComponent(domain);
-    } catch (e) {
-        // If decoding fails, continue with original string
-    }
+    } catch (e) { }
 
-    // 2. Run the Regex
-    const invisibleRegex = /[\p{Cf}\p{Cc}\p{Co}\p{Cn}]/u;
-    return invisibleRegex.test(domain);
+    return /[\p{Cf}\p{Cc}\p{Co}\p{Cn}]/u.test(domain);
 }
 
 
 /**
- * Checks if the ``domain`` is a mixture if multiple scripts (like Latin and Cyrillic characters).
- *
- * @returns {boolean} A boolean indicating whether it is or not
+ * Checks if the domain mixes multiple writing scripts (e.g. Latin, Cyrillic)
+ * @returns {boolean} - True if multiple conflicting scripts are detected.
  */
 function isMixedScript(domain) {
     domain = punycode.toUnicode(domain);

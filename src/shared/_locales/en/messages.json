@@ -63,6 +63,10 @@
     "message": "Determine target URL",
     "description": "Button text for deducing the target URL if the URL is a redirect"
   },
+  "ButtonWeiterleitungURLDOESNTEXIST": {
+    "message": "Target destination of the Redirect does not exist",
+    "description": "Button text for deducing the target URL if the URL is a redirect"
+  },
 
   "LinkAktivierung": {
     "message": "activate link",
@@ -79,11 +83,11 @@
   },
 
   "shortT1Erklaerung": {
-    "message": "Low risk: the risk of clicking the link is considered to be low because of the trustworthiness of the domain of this URL.",
+    "message": "<span class='torpedoHighlight'>Low risk:</span> the risk of clicking the link is considered to be low because of the trustworthiness of the domain of this URL.",
     "description": "Information on the classification of this domain"
   },
   "longT1Erklaerung": {
-    "message": "Low risk: the risk of clicking the link is considered to be low because of the trustworthiness of the domain (<span class='torpedoHighlight'>bold area</span>) of this URL.",
+    "message": "<span class='torpedoHighlight'>Low risk:</span> the risk of clicking the link is considered to be low because of the trustworthiness of the domain (<span class='torpedoHighlight'>bold area</span>) of this URL.",
     "description": "Information on the classification of this domain"
   },
 
@@ -103,11 +107,11 @@
   },
 
   "shortT2Erklaerung": {
-    "message": "Low risk: The risk of clicking this link is considered to be low because of your previous statements concerning the trustworthiness of the domain of this URL.",
+    "message": "<span class='torpedoHighlight'>Low risk:</span> The risk of clicking this link is considered to be low because of your previous statements concerning the trustworthiness of the domain of this URL.",
     "description": "Information on the classification of this domain"
   },
   "longT2Erklaerung": {
-    "message": "Low risk: The risk of clicking this link is considered to be low because of your previous statements concerning the trustworthiness of the domain (<span class='torpedoHighlight'>bold area</span>) of this URL.",
+    "message": "<span class='torpedoHighlight'>Low risk:</span> The risk of clicking this link is considered to be low because of your previous statements concerning the trustworthiness of the domain (<span class='torpedoHighlight'>bold area</span>) of this URL.",
     "description": "Information on the classification of this domain"
   },
 
@@ -222,7 +226,11 @@
     "description": "Text for Deactivation of the link"
   },
 
-  "URLnachErmittelnButtonPrivacyModeErklaerung": {
+  "shortURLnachErmittelnButtonPrivacyModeErklaerung": {
+    "message": "This URL is going to be validated. Please wait...",
+    "description": "Information on the classification of this domain"
+  },
+  "longURLnachErmittelnButtonPrivacyModeErklaerung": {
     "message": "This URL is going to be validated. Please wait...",
     "description": "Information on the classification of this domain"
   },
@@ -247,9 +255,19 @@
     "description": "Address of info image"
   },
 
+  "website": {
+    "message": "TORPEDO Website",
+    "description": "Website text"
+  },
+
   "options": {
     "message": "TORPEDO Options",
     "description": "Options"
+  },
+
+  "torpedo_loading_text": {
+    "message": "resolving redirect...",
+    "description": "text in loading state"
   },
 
   "tutorial": {
@@ -275,7 +293,7 @@
     "description": "Email subject"
   },
   "emailBody": {
-    "message": "Dear TORPEDO-dev-Team,\n\nTORPEDO seems to not properly work.\n\n--- Diagnostic Information ---\nLocation: $1\nExtension Version: $2\nThunderbird Version: $3\n--------------------------------------\n\nHere is additional information that might help you (add information to help resolve the issue here):",
+    "message": "Dear TORPEDO-dev-Team,\n\nTORPEDO seems to not properly work.\n\n--- Diagnostic Information ---\nLocation: $1\nExtension Version: $2\nThunderbird/Browser Version: $3\n--------------------------------------\n\nHere is additional information that might help you (add information to help resolve the issue here):",
     "description": "Email body",
     "placeholders": {
       "location": { "content": "$1" },
@@ -285,12 +303,12 @@
   },
 
   "timerActivated": {
-    "message": "Link deactivation delay timer activated",
+    "message": "Enable link delay timer",
     "description": "Timer activated"
   },
 
   "timerAmount": {
-    "message": "Link deactivation timer set to",
+    "message": "Timer duration set to",
     "description": "Timer amount"
   },
 
@@ -300,12 +318,12 @@
   },
 
   "lowRiskDomains": {
-    "message": "Domains the developer considered as 'low-risk' (green)",
+    "message": "Domains the developer considered as 'low-risk'",
     "description": "Activate timer on list of trusted domains."
   },
 
   "activateTimerOnLowRisk": {
-    "message": "Activate timer on domains the developer considered as 'low-risk' (green border).",
+    "message": "Activate timer on domains the developer considered as 'low-risk'",
     "description": "Activate timer on list of trusted domains."
   },
 
@@ -318,15 +336,27 @@
     "message": "Privacy Mode",
     "description": "Activate privacy mode."
   },
+  "privacyModeTooltip": {
+    "message": "If the privacy mode is activated, links are always opened via the resolved domain and not via the origin link. Also, short URLs are not resolved directly, but only after your confirmation.",
+    "description": "Tooltip description for privacy mode"
+  },
 
   "activateSecurityMode": {
     "message": "Security Mode",
     "description": "Activate security mode."
   },
+  "securityModeTooltip": {
+    "message": "",
+    "description": "Tooltip description for security mode"
+  },
 
   "activateRedirectMode": {
     "message": "Redirect Mode",
     "description": "Activate redirect mode."
+  },
+  "redirectModeTooltip": {
+    "message": "If the redirect mode is enabled, links with at least one referrer that resulting in a visual mismatch between the link text and its actual target will be shown as a grey case with a warning icon.",
+    "description": "Tooltip description for redirect mode"
   },
 
   "trustedList": {
@@ -340,7 +370,7 @@
   },
 
   "userDomains": {
-    "message": "Domains you considered as 'low-risk' (blue).",
+    "message": "Domains you considered as 'low-risk'",
     "description": "List of user risk domains."
   },
 
@@ -350,7 +380,7 @@
   },
 
   "activateTimerOnUserList": {
-    "message": "Activate timer on domains you considered as 'low-risk' (blue border).",
+    "message": "Activate timer on domains you considered as 'low-risk'",
     "description": "Activate timer on list of user risk domains."
   },
 
@@ -365,12 +395,12 @@
   },
 
   "referrerExample": {
-    "message": "For example: The URL https://deref-gmx.net/mail/client/<span style='color:blue'>OcIb3TeWrtE</span>/dereferrer/?redirectUrl=https%3A%2F%2Fwww.google.de/ redirects to the URL https://www.google.de .",
+    "message": "For example: The URL 'https://deref-gmx.net/mail/client/OcIb3TeWrtE/dereferrer/?redirectUrl=https%3A%2F%2Fwww.google.de/' redirects to the URL 'https://www.google.de'.",
     "description": "Description of referrers."
   },
 
   "referrerInfo2": {
-    "message": "Many referrer use a randomly generated code in the redirection URL, indicated by<span style='color:blue'> [...] </span>. If you recognize a generated code in the URL you are about to add, replace this part with<span style='color:blue'> [...] </span>.",
+    "message": "Many referrer use a randomly generated code in the redirection URL, indicated by [...]. If you recognize a generated code in the URL you are about to add, replace this part with [...].",
     "description": "How to add referrer to TORPEDO."
   },
 
@@ -385,12 +415,12 @@
   },
 
   "shortURLInfo": {
-    "message": "Kurz-URL bedeutet, dass die URL hinter dem Link nicht die Ziel URL ist, sondern erst einmal ein sogenannter Kurz-URL-Dienst. Von dieser URL werden Sie automatisch zum tatsächlichen, vorgesehenen Ziel weitergeleitet.",
+    "message": "A Short-URL means that the URL behind the link is not the destination URL itself, but rather a so called Short-URL service. From this URL, you are automatically redirected to the actual intended destination.",
     "description": "Short URL description"
   },
 
   "shortURLListText": {
-    "message": "Liste der Kurz-URL-Dienste.",
+    "message": "List of Short-URL services",
     "description": "Short URL description"
   },
 
@@ -514,7 +544,11 @@
     "description": "Short introduction in tool, tutorial for page 1 "
   },
   "introduction_txt_2": {
-    "message": "Immediately after hovering over a link, but before the URL is loaded into the browser or an application, TORPEDO presents a dialog window containing the domain of the URL associated with the link.",
+    "message": "Immediately after hovering over a link, but before you click on the link and the URL is loaded into the browser or an application, TORPEDO presents a dialog window containing the domain of the URL associated with the link.",
+    "description": "Short introduction in tool, tutorial for page 1 "
+  },
+  "introduction_txt_3": {
+    "message": "Even simply clicking on a link can be risky. That's why TORPEDO helps you make a decision before you open the link.",
     "description": "Short introduction in tool, tutorial for page 1 "
   },
 
@@ -676,7 +710,7 @@
     "description": "Title for the second demonstration of the configuration tutorial"
   },
   "configuration_showcase_two_txt": {
-    "message": "1. <span class='fat'>Timer</span> lets you change the settings of the timer e.g., you can increase or decrease the time or deactivate the timer completely. You can also activate and deactivate the different modes. \nIf the privacy mode is activated, links are always opened via the resolved domain and not via the origin link. Also, short URLs are not resolved directly, but only after your confirmation. \nIf Security Mode is enabled, you will see the gray case with a warning icon only after the second referrer. Otherwise, this already happens with the first one.",
+    "message": "1. <span class='fat'>Timer</span> lets you change the settings of the timer e.g., you can increase or decrease the time or deactivate the timer completely. You can also activate and deactivate the different modes. \nIf the privacy mode is activated, links are always opened via the resolved domain and not via the origin link. Also, short URLs are not resolved directly, but only after your confirmation.",
     "description": "Explanation for the second demonstration of the configuration tutorial"
   },
   "configuration_showcase_two_txt_2": {
@@ -702,5 +736,31 @@
   "configuration_showcase_three_txt": {
     "message": "Both the settings and this tutorial can be accessed at any time via the TORPEDO icon, typically located in the upper-right corner, as shown in this Thunderbird example.",
     "description": "Explanation for the third demonstration of the configuration tutorial"
+  },
+
+
+  "toastNotificationInvalidDomain": {
+    "message": "Invalid domain format. Use e.g., 'example.com' or 'https://example.com'.",
+    "description": "toast notication message"
+  },
+  "toastNotificationAddError": {
+    "message": "An error occurred while adding.",
+    "description": "toast notication message"
+  },
+  "toastNotificationAlreadyInDev": {
+    "message": "The domain is already in the developer trusted domains list.",
+    "description": "toast notication message"
+  },
+  "toastNotificationAlreadyInUser": {
+    "message": "The domain is already in the user trusted domains list.",
+    "description": "toast notication message"
+  },
+  "toastNotificationAlreadyInReferrer": {
+    "message": "The referrer is already in the referrer list.",
+    "description": "toast notication message"
+  },
+  "toastNotificationAlreadyInShortUrl": {
+    "message": "The domain is already in the Short-Url list.",
+    "description": "toast notication message"
   }
 }

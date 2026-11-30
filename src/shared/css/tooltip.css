@@ -3,7 +3,7 @@
 ***********************************/
 .torpedo-tooltip {
     position: absolute;
-    max-width: 430px;
+    min-width: 430px;
     padding: 15px;
     border: 4px solid #bfb9b9;
     border-radius: 8px;
@@ -14,20 +14,64 @@
 /**********************************
  Loading state
 ***********************************/
-.torpedo-tooltip.is-loading {
-    display: none;
-}
-
-.torpedo-tooltip.is-loading > *:not(.loader-bg) {
-    display: none;
-}
-
-.torpedo-tooltip.is-loading .loader-bg {
+.torpedo-tooltip.is-loading .torpedo-state-title,
+.torpedo-tooltip.is-loading .torpedo-URL,
+.torpedo-tooltip.is-loading .torpedo-security-status,
+.torpedo-tooltip.is-loading .torpedo-info-text {
     display: block;
+    height: 1em;
+    color: transparent;
+    pointer-events: none;
+    border-radius: 4px;
+    background: linear-gradient(90deg, #eee 25%, #ddd 50%, #eee 75%);
+    background-size: 200% 100%;
+    animation: torpedo-shimmer 1.2s linear infinite;
 }
 
-.torpedo-tooltip .loader-bg {
+.torpedo-tooltip.is-loading .torpedo-state-title { width: 60%; }
+.torpedo-tooltip.is-loading .torpedo-URL { width: 100%; }
+.torpedo-tooltip.is-loading .torpedo-security-status { height: 3em; }
+.torpedo-tooltip.is-loading .torpedo-info-text { width: 30%; }
+
+.torpedo-tooltip.is-loading img,
+.torpedo-tooltip.is-loading .torpedo-url-button,
+.torpedo-tooltip.is-loading .torpedo-redirect-button,
+.torpedo-tooltip.is-loading .torpedo-context-menu,
+.torpedo-tooltip.is-loading #section-timer {
+    display: none !important;
+}
+
+.torpedo-loading-text {
     display: none;
+}
+
+/* Centered over the skeleton; the tooltip itself is the positioned ancestor */
+.torpedo-tooltip.is-loading .torpedo-loading-text {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 15px;
+    text-align: center;
+    font-weight: bold;
+    pointer-events: none;
+    background-color: rgb(0, 0, 0, 0.1);
+}
+
+/* Only show the skeleton if loading takes longer than 150ms, to avoid flicker on fast links */
+.torpedo-tooltip.is-loading {
+    animation: torpedo-delayed-show 150ms ease-out 150ms both;
+}
+
+@keyframes torpedo-delayed-show {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes torpedo-shimmer {
+    to { background-position: -200% 0; }
 }
 
 /**********************************
@@ -43,6 +87,18 @@
     flex-direction: column;
     gap: 5px;
     margin-bottom: 10px;
+}
+
+/* Prevent all sections except the URL from expanding the tooltip's width */
+.torpedo-section:not(:has(.torpedo-URL)) {
+    width: 0;
+    min-width: 100%;
+}
+
+/* Constrain the URL section's width contribution to just the domain */
+.torpedo-section:has(.torpedo-URL) {
+    width: min-content;
+    min-width: 100%;
 }
 
 /* it can be not last-child, but is last visible child -> change later */
@@ -135,6 +191,7 @@
     word-wrap: break-word;
     word-break: break-all;
     text-decoration: none;
+    min-width: 0;
 }
 
 .torpedo-URL:hover {
@@ -144,6 +201,7 @@
 .torpedo-url-domain {
     font-weight: bold;
     letter-spacing: 3px;
+    white-space: nowrap;
 }
 
 .torpedo-URL.active .torpedo-url-suffix,

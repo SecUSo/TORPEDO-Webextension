@@ -63,6 +63,10 @@
     "message": "Beim Kurz-URL Dienst hinterlegte URL ermitteln",
     "description": "Button text for deducing the target URL if the URL is a redirect"
   },
+  "ButtonWeiterleitungURLDOESNTEXIST": {
+    "message": "Die hinterlegte URL existiert nicht mehr",
+    "description": "Button text for deducing the target URL if the URL is a redirect"
+  },
 
   "LinkAktivierung": {
     "message": "Link aktivieren",
@@ -79,11 +83,11 @@
   },
 
   "shortT1Erklaerung": {
-    "message": "Geringes Risiko: Das Risiko für das Klicken auf den Link wird aufgrund der bekannten Vertrauenswürdigkeit der Domain als gering eingestuft.",
+    "message": "<span class='torpedoHighlight'>Geringes Risiko:</span> Das Risiko für das Klicken auf den Link wird aufgrund der bekannten Vertrauenswürdigkeit der Domain als gering eingestuft.",
     "description": "Information on the classification of this domain"
   },
   "longT1Erklaerung": {
-    "message": "Geringes Risiko: Das Risiko für das Klicken auf den Link wird aufgrund der bekannten Vertrauenswürdigkeit der Domain (<span class='torpedoHighlight'>fett hervorgehobener Bereich der URL</span>) als gering eingestuft.",
+    "message": "<span class='torpedoHighlight'>Geringes Risiko:</span> Das Risiko für das Klicken auf den Link wird aufgrund der bekannten Vertrauenswürdigkeit der Domain (<span class='torpedoHighlight'>fett hervorgehobener Bereich der URL</span>) als gering eingestuft.",
     "description": "Information on the classification of this domain"
   },
 
@@ -103,11 +107,11 @@
   },
 
   "shortT2Erklaerung": {
-    "message": "Geringes Risiko: Das Risiko für das Klicken auf den Link wird aufgrund Ihren früheren Angaben zur Vertrauenswürdigkeit der Domain als gering eingestuft.",
+    "message": "<span class='torpedoHighlight'>Geringes Risiko:</span> Das Risiko für das Klicken auf den Link wird aufgrund Ihren früheren Angaben zur Vertrauenswürdigkeit der Domain als gering eingestuft.",
     "description": "Information on the classification of this domain"
   },
   "longT2Erklaerung": {
-    "message": "Geringes Risiko: Das Risiko für das Klicken auf den Link wird aufgrund Ihren früheren Angaben zur Vertrauenswürdigkeit der Domain (<span class='torpedoHighlight'>fett hervorgehobener Bereich der URL</span>) als gering eingestuft.",
+    "message": "<span class='torpedoHighlight'>Geringes Risiko:</span> Das Risiko für das Klicken auf den Link wird aufgrund Ihren früheren Angaben zur Vertrauenswürdigkeit der Domain (<span class='torpedoHighlight'>fett hervorgehobener Bereich der URL</span>) als gering eingestuft.",
     "description": "Information on the classification of this domain"
   },
 
@@ -222,7 +226,11 @@
     "description": "Text for Deactivation of the link"
   },
 
-  "URLnachErmittelnButtonPrivacyModeErklaerung": {
+  "shortURLnachErmittelnButtonPrivacyModeErklaerung": {
+    "message": "Diese URL wird nun überprüft. Bitte warten Sie...",
+    "description": "Information on the classification of this domain"
+  },
+  "longURLnachErmittelnButtonPrivacyModeErklaerung": {
     "message": "Diese URL wird nun überprüft. Bitte warten Sie...",
     "description": "Information on the classification of this domain"
   },
@@ -247,9 +255,19 @@
     "description": "Address of info image"
   },
 
+  "website": {
+    "message": "TORPEDO Webseite",
+    "description": "Website text"
+  },
+
   "options": {
     "message": "TORPEDO Einstellungen",
     "description": "Options"
+  },
+
+  "torpedo_loading_text": {
+    "message": "Redirect auflösen...",
+    "description": "text in loading state"
   },
 
   "tutorial": {
@@ -275,7 +293,7 @@
     "description": "Email subject"
   },
   "emailBody": {
-    "message": "Sehr geehrtes TORPEDO-Entwicklerteam,\n\nTORPEDO scheint nicht richtig zu funktionieren.\n\n--- Diagnose Informationen ---\nStelle: $1\nErweiterungsversion: $2\nThunderbird Version: $3\n--------------------------------------\n\nHier sind weitere Informationen, die euch helfen könnten (fügt hier Informationen hinzu, die zur Lösung des Problems beitragen):",
+    "message": "Sehr geehrtes TORPEDO-Entwicklerteam,\n\nTORPEDO scheint nicht richtig zu funktionieren.\n\n--- Diagnose Informationen ---\nStelle: $1\nErweiterungsversion: $2\nThunderbird/Browser Version: $3\n--------------------------------------\n\nHier sind weitere Informationen, die euch helfen könnten (fügt hier Informationen hinzu, die zur Lösung des Problems beitragen):",
     "description": "Email body",
     "placeholders": {
       "location": { "content": "$1" },
@@ -285,12 +303,12 @@
   },
 
   "timerActivated": {
-    "message": "Link-Verzögerung aktiviert",
+    "message": "Link-Verzögerung aktivieren",
     "description": "Timer activated"
   },
 
   "timerAmount": {
-    "message": "Link-Verzögerung Zeit auf:",
+    "message": "Link-Verzögerung eingestellt auf",
     "description": "Timer amount"
   },
 
@@ -300,12 +318,12 @@
   },
 
   "lowRiskDomains": {
-    "message": "Domains, die von den Entwicklern als 'geringes Risiko' eingestuft wurden (grün)",
+    "message": "Domains, die von den Entwicklern als 'geringes Risiko' eingestuft wurden",
     "description": "List of trusted domains."
   },
 
   "activateTimerOnLowRisk": {
-    "message": "Aktiviert Verzögerung auf Domains, die vom Entwickler als niedrig riskant eingestuft wurden.",
+    "message": "Link-Verzögerung für Domains aktivieren, die der Entwickler als 'geringes Risiko' eingestuft hat",
     "description": "Activate timer on list of trusted domains."
   },
 
@@ -318,15 +336,27 @@
     "message": "Privacy Mode",
     "description": "Activate privacy mode."
   },
+  "privacyModeTooltip": {
+    "message": "Wenn der Privacy Mode aktiviert ist, werden Links immer über die aufgelöste Domain und nicht über den ursprünglichen Link geöffnet. Außerdem werden short-URLs nicht direkt aufgelöst, sondern erst nach Ihrer Bestätigung.",
+    "description": "Tooltip description for privacy mode"
+  },
 
   "activateSecurityMode": {
     "message": "Security Mode",
     "description": "Activate security mode."
   },
+  "securityModeTooltip": {
+    "message": "",
+    "description": "Tooltip description for security mode"
+  },
 
   "activateRedirectMode": {
     "message": "Redirect Mode",
     "description": "Activate redirect mode."
+  },
+  "redirectModeTooltip": {
+    "message": "Wenn der Redirect Mode aktiviert ist, werden Links mit mindestens einem Referrer, die zu einer optischen Diskrepanz zwischen dem Linktext und dem tatsächlichen Ziel führen, als grauer Fall mit einem Warnsymbol angezeigt.",
+    "description": "Tooltip description for redirect mode"
   },
 
   "trustedList": {
@@ -340,7 +370,7 @@
   },
 
   "userDomains": {
-    "message": "Domains, die von Ihnen als 'geringes Risiko' eingestuft wurden (blau)",
+    "message": "Domains, die von Ihnen als 'geringes Risiko' eingestuft wurden",
     "description": "List of user risk domains."
   },
 
@@ -350,7 +380,7 @@
   },
 
   "activateTimerOnUserList": {
-    "message": "Aktiviert Verzögerung auf Domains, die von Ihnen als niedrig riskant eingestuft wurden.",
+    "message": "Link-Verzögerung für Domains aktivieren, die Sie als 'geringes Risiko' eingestuft haben",
     "description": "Activate timer on list of user risk domains."
   },
 
@@ -365,12 +395,12 @@
   },
 
   "referrerExample": {
-    "message": "Zum Beispiel: Die URL https://deref-gmx.net/mail/client/<span style='color:blue'>OcIb3TeWrtE</span>/dereferrer/?redirectUrl=https%3A%2F%2Fwww.google.de/ leitet zu der URL https://www.google.de weiter.",
+    "message": "Zum Beispiel: Die URL 'https://deref-gmx.net/mail/client/OcIb3TeWrtE/dereferrer/?redirectUrl=https%3A%2F%2Fwww.google.de/' leitet zu der URL 'https://www.google.de' weiter.",
     "description": "Description of referrers."
   },
 
   "referrerInfo2": {
-    "message": "Viele Referrer nutzen einen zufallsgenerierten Code in der Weiterleitungs-URL, hier dargestellt mit<span style='color:blue'> [...] </span>. Wenn Sie in der URL, die Sie hinzufügen möchten, einen solchen zufallsgenerierten Code erkennen, ersetzen Sie diesen Teil der URL mit<span style='color:blue'> [...] </span>",
+    "message": "Viele Referrer nutzen einen zufallsgenerierten Code in der Weiterleitungs-URL, hier dargestellt mit [...]. Wenn Sie in der URL, die Sie hinzufügen möchten, einen solchen zufallsgenerierten Code erkennen, ersetzen Sie diesen Teil der URL mit [...].",
     "description": "How to add referrer to TORPEDO."
   },
 
@@ -390,7 +420,7 @@
   },
 
   "shortURLListText": {
-    "message": "Liste der Kurz-URL-Dienste.",
+    "message": "Liste der Kurz-URL-Dienste",
     "description": "Short URL description"
   },
 
@@ -514,7 +544,11 @@
     "description": "Short introduction in tool, tutorial for page 1 "
   },
   "introduction_txt_2": {
-    "message": "Unmittelbar nach berühren eines Links mit dem Mauszeiger, aber bevor die URL im Browser oder in einer Anwendung geöffnet wird, zeigt TORPEDO ein Dialogfenster an, das die Domain der URL hinter dem Link enthält.",
+    "message": "Unmittelbar nach berühren eines Links mit dem Mauszeiger, aber bevor Sie auf den Link klicken und somit die URL im Browser oder in einer Anwendung geöffnet wird, zeigt TORPEDO ein Dialogfenster an, das die Domain der URL hinter dem Link enthält.",
+    "description": "Short introduction in tool, tutorial for page 1 "
+  },
+  "introduction_txt_3": {
+    "message": "Schon das bloße Klicken auf einen Links kann riskant sein. TORPEDO unterstützt Sie deshalb dabei eine Entscheidung zu treffen, bevor Sie den Link öffnen.",
     "description": "Short introduction in tool, tutorial for page 1 "
   },
 
@@ -536,21 +570,21 @@
     "description": "tooltip-title tutorial on page 3"
   },
   "tooltip_txt": {
-    "message": "Wenn Sie mit der Maus einen Link berühren, zeigt TORPEDO einen von drei Arten von Dialogfenstern an. Je nachdem welches <span class='fat'>Risiko</span> für das Aufrufen der Webseite TORPEDO ermittelt hat, wird ein Dialogfenster mit <span class='green'>niedrigem</span> Risiko,  <span class='grey'>unbekanntem</span> Risiko oder <span class='grey'>unbekanntem</span> Risiko mit Warnsymbol angezeigt. Die unterschiedlichen Arten werden im Folgenden vorgestellt.",
+    "message": "Wenn Sie mit der Maus einen Link berühren, zeigt TORPEDO einen von drei Arten von Dialogfenstern an. Je nachdem welches <span class='fat'>Risiko</span> für das Aufrufen der Webseite TORPEDO ermittelt hat, wird ein Dialogfenster mit <span class='green'>geringem</span> Risiko,  <span class='grey'>unbekanntem</span> Risiko oder <span class='grey'>unbekanntem</span> Risiko mit Warnsymbol angezeigt. Die unterschiedlichen Arten werden im Folgenden vorgestellt.",
     "description": "tooltip on page 3"
   },
 
   "green_case_title": {
-    "message": "Tutorial [4/8]: <span class='green'>Dialogfenster bei niedrigem Risiko</span>",
+    "message": "Tutorial [4/8]: <span class='green'>Dialogfenster bei geringem Risiko</span>",
     "description": "Title for the first case (green) tutorial"
   },
   "green_case_txt": {
-    "message": "Dieses Dialogfenster weist darauf hin, dass das Risikoniveau des Besuchs der Webseite hinter dem Link von TORPEDO als <span class='green'>niedrig eingestuft</span> wird. Dies liegt entweder daran, dass die Domain zu einer Liste von Domains gehört, die die Entwickler von TORPEDO als grundsätzlich vertrauenswürdig einstufen oder zu einer benutzer-definierten Liste von Domains gehört. Die benutzer-definierte Liste enthält alle Domains die von Ihnen entweder bereits zweimal besucht oder manuell hinzugefügt wurden.",
+    "message": "Dieses Dialogfenster weist darauf hin, dass das Risikoniveau des Besuchs der Webseite hinter dem Link von TORPEDO als <span class='green'>gering eingestuft</span> wird. Dies liegt entweder daran, dass die Domain zu einer Liste von Domains gehört, die die Entwickler von TORPEDO als grundsätzlich vertrauenswürdig einstufen oder zu einer benutzer-definierten Liste von Domains gehört. Die benutzer-definierte Liste enthält alle Domains die von Ihnen entweder bereits zweimal besucht oder manuell hinzugefügt wurden.",
     "description": "Explanation for the first case (green) tutorial"
   },
 
   "green_case_showcase_one_title": {
-    "message": "Dialogfenster bei <span class='green'>niedrigem Risiko</span> - Beispiel 1",
+    "message": "Dialogfenster bei <span class='green'>geringem Risiko</span> - Beispiel 1",
     "description": "Title for the first demonstration of the green-case tutorial"
   },
   "green_case_showcase_one_txt": {
@@ -558,7 +592,7 @@
     "description": "Explanation for the first demonstration of the green-case tutorial"
   },
   "green_case_showcase_two_title": {
-    "message": "Dialogfenster bei <span class='green'>niedrigem Risiko</span> - Beispiel 2",
+    "message": "Dialogfenster bei <span class='green'>geringem Risiko</span> - Beispiel 2",
     "description": "Title for the second demonstration of the green-case tutorial"
   },
   "green_case_showcase_two_txt": {
@@ -677,7 +711,7 @@
     "description": "Title for the second demonstration of the configuration tutorial"
   },
   "configuration_showcase_two_txt": {
-    "message": "1. Unter <span class='fat'>Timer</span> können Sie Einstellungen am Timer vornehmen z.B. können Sie die Zeit erhöhen bzw. runtersetzen oder den Timer komplett deaktivieren. Außerdem können Sie die verschiedene Mode aktivieren und deaktivieren.\nBeim aktivierten Privatsphäre Modus werden Links immer über die aufgelöste Domain und nicht über den Ursprungs-Link geöffnet. Außerdem werden Kurz-URLs nicht direkt aufgelöst, sondern erst nach Ihrer Bestätigung.\nBeim aktivierten Security Mode bekommen Sie erst nach dem zweiten gefundenen Referrer den Grauen Fall mit Warnsymbol angezeigt. Ansonsten passiert dies bereits beim ersten.",
+    "message": "1. Unter <span class='fat'>Timer</span> können Sie Einstellungen am Timer vornehmen z.B. können Sie die Zeit erhöhen bzw. runtersetzen oder den Timer komplett deaktivieren. Außerdem können Sie die verschiedene Mode aktivieren und deaktivieren.\nBeim aktivierten Privatsphäre Modus werden Links immer über die aufgelöste Domain und nicht über den Ursprungs-Link geöffnet. Außerdem werden Kurz-URLs nicht direkt aufgelöst, sondern erst nach Ihrer Bestätigung.",
     "description": "Explanation for the second demonstration of the configuration tutorial"
   },
   "configuration_showcase_two_txt_2": {
@@ -703,5 +737,31 @@
   "configuration_showcase_three_txt": {
     "message": "Sowohl die Einstellungen als auch dieses Tutorial können jederzeit über das Icon Symbol, meistens in der oberen rechten Ecke, wie hier im Beispiel von Thunderbird, aufgerufen werden.",
     "description": "Explanation for the third demonstration of the configuration tutorial"
+  },
+
+
+  "toastNotificationInvalidDomain": {
+    "message": "Ungültiges Domain Format. Verwenden Sie z.B. 'example.com' oder 'https://example.com'.",
+    "description": "toast notication message"
+  },
+  "toastNotificationAddError": {
+    "message": "Beim hinzufügen ist ein Fehler aufgetreten.",
+    "description": "toast notication message"
+  },
+  "toastNotificationAlreadyInDev": {
+    "message": "Die Domain ist bereits in der Liste der vertrauenswürdigen Domains des Entwicklers enthalten.",
+    "description": "toast notication message"
+  },
+  "toastNotificationAlreadyInUser": {
+    "message": "Die Domain befindet sich bereits in der Liste der vertrauenswürdigen Domains des Benutzers.",
+    "description": "toast notication message"
+  },
+  "toastNotificationAlreadyInReferrer": {
+    "message": "Der Referrer ist bereits in der Referrer Liste.",
+    "description": "toast notication message"
+  },
+  "toastNotificationAlreadyInShortUrl": {
+    "message": "Die domain ist bereits in der Short-Url Liste.",
+    "description": "toast notication message"
   }
 }
