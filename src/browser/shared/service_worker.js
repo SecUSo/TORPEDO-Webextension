@@ -354,7 +354,9 @@ const initialStorage = new Map([
         "poprl.com",
         "njx.me",
         "shrinkify.info",
-        "share.google"
+        "share.google",
+        "google.com/share.google",
+        "bing.com/ck/a"
     ]]
 ]);
 
