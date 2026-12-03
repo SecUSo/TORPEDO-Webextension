@@ -120,15 +120,15 @@ test.describe("evaluateDomain", () => {
 
 test.describe("isRedirect", () => {
     test("known short link is detected", async () => {
-        assert.strictEqual(await isRedirect("bit.ly"), true);
+        assert.strictEqual(await isRedirect(new URL("https://bit.ly")), true);
     });
 
     test("mixed-case (lower-case) list entry is detected", async () => {
-        assert.strictEqual(await isRedirect("budurl.com"), true);
+        assert.strictEqual(await isRedirect(new URL("https://budurl.com")), true);
     });
 
     test("substring of a list entry is not a short link", async () => {
-        assert.strictEqual(await isRedirect("it.ly"), false);
+        assert.strictEqual(await isRedirect(new URL("https://it.ly")), false);
     });
 });
 
