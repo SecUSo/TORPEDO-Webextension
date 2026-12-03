@@ -43,6 +43,7 @@ async function getSecurityStatus(targetElement, urlObj, storage, { forceRedirect
 async function resolveTarget(startUrlObj, storage, forceRedirect) {
     let urlObj = startUrlObj;
     let referrerHops = 0;
+    let totalHops = 0;
     const done = (redirectPending, redirectFailed) => ({ urlObj, referrerHops, redirectPending, redirectFailed });
 
     let keepResolving = true;
@@ -63,7 +64,7 @@ async function resolveTarget(startUrlObj, storage, forceRedirect) {
         }
 
         // return if no referrer, nor redirect
-        if (!(await isRedirect(Torpedo.extractDomain(urlObj.hostname)))) {
+        if (!(await isRedirect(urlObj))) {
             return done(false, false);
         }
 
@@ -82,6 +83,12 @@ async function resolveTarget(startUrlObj, storage, forceRedirect) {
         }
 
         urlObj = next;
+
+        totalHops++;
+        if (totalHops > 10) {
+            console.log("Too many redirects, stopping evaluation.");
+            return done(true, true);
+        }
     }
 }
 

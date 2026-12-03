@@ -57,7 +57,7 @@ function countdown(target, dict, time, clickLinkEventTypes) {
         if (time <= 0) {
             if (time === 0) updateTimerText(time);
             clearInterval(dict.timerInterval);
-            if (!(await isRedirect(dict.domain))) target.classList.add("torpedoTimerFinished");
+            if (!(await isRedirect(dict.urlObj))) target.classList.add("torpedoTimerFinished");
 
             reactivateEvents(target);
             reactivateEvents(dict.tooltip.querySelector(".torpedo-URL"));

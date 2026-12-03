@@ -2,17 +2,17 @@
  * Checks if the ``URL`` matches any known redirect domains stored in the user settings.
  * @returns {Promise<boolean>} - A promise resolving to true if it is a known redirect, otherwise false.
  */
-async function isRedirect(url) {
-    try {
-        const { redirectDomains = [] } = await browser.storage.sync.get("redirectDomains");
-        const host = url.toLowerCase();
-        return redirectDomains.some(d => {
-            d = d.toLowerCase();
-            return host === d;
-        });
-    } catch (e) {
-        return false;
-    }
+async function isRedirect(urlObj) {
+    const { redirectDomains = [] } = await browser.storage.sync.get("redirectDomains");
+    const domain = Torpedo.extractDomain(urlObj.hostname).toLowerCase();
+    const path = urlObj.pathname.toLowerCase();
+
+    return redirectDomains.some(entry => {
+        const [host, ...rest] = entry.toLowerCase().split("/");
+        if (host !== domain) return false;
+        const prefix = rest.length ? "/" + rest.join("/").replace(/\/+$/, "") : "";
+        return !prefix || path === prefix || path.startsWith(prefix + "/");
+    });
 }
 
 
