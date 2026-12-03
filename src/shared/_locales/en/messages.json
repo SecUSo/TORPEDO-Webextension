@@ -33,6 +33,10 @@
     "message": "Mark domain as trustworthy",
     "description": "Add domain to list of trusted domains"
   },
+  "removeAsTrusted": {
+    "message": "Remove domain as trustworthy",
+    "description": "Remove domain to list of trusted domains"
+  },
 
   "googleCheck": {
     "message": "Check domain with google.com",

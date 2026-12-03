@@ -143,7 +143,6 @@ const TooltipManager = (function() {
         tooltipDiv.querySelector(".torpedo-google").textContent = browser.i18n.getMessage("googleCheck");
         tooltipDiv.querySelector(".torpedo-open-settings").textContent = browser.i18n.getMessage("openSettings");
         tooltipDiv.querySelector(".torpedo-open-tutorial").textContent = browser.i18n.getMessage("openTutorial");
-        tooltipDiv.querySelector(".torpedo-mark-trusted").textContent = browser.i18n.getMessage("markAsTrusted");
 
         const classImageMap = {
             ".torpedo-warning-img": "img/warning2.png",
@@ -268,6 +267,9 @@ const TooltipManager = (function() {
 
             if (!userDefinedDomains.includes(dict.domain)) {
                 await browser.storage.sync.set({ userDefinedDomains: [...userDefinedDomains, dict.domain] });
+            } else {
+                const newUserDefinedDomains = userDefinedDomains.filter(d => d !== dict.domain);
+                await browser.storage.sync.set({ userDefinedDomains: newUserDefinedDomains });
             }
 
             await updateTooltip(target, dict);
@@ -395,14 +397,11 @@ const TooltipManager = (function() {
     function updateSecurityVisuals(tooltipDiv, domain, secStatus, storage) {
         tooltipDiv.classList.remove(CLASSES.USER_DEFINED, CLASSES.TRUSTED)
 
-        const isAlreadyTrusted =
-            storage.referrerPart1?.includes(domain) ||
-            storage.userDefinedDomains?.includes(domain) ||
-            storage.trustedDomains?.includes(domain) ||
-            storage.redirectDomains?.includes(domain);
+        const isAlreadyTrusted = storage.referrerPart1?.includes(domain) || storage.redirectDomains?.includes(domain);
 
         let markTrustedDisplay = !isAlreadyTrusted ? "block" : "none";
         let warningImgDisplay = "none";
+        tooltipDiv.querySelector(".torpedo-mark-trusted").textContent = browser.i18n.getMessage("markAsTrusted");
 
         switch (secStatus) {
             case "T1":
@@ -412,10 +411,10 @@ const TooltipManager = (function() {
 
             case "T2":
                 tooltipDiv.classList.add(CLASSES.USER_DEFINED);
+                tooltipDiv.querySelector(".torpedo-mark-trusted").textContent = browser.i18n.getMessage("removeAsTrusted");
                 break;
 
             case "T32":
-                tooltipDiv.querySelector(".torpedo-mark-trusted").style.display = "block";
                 markTrustedDisplay = "block";
                 warningImgDisplay = "block";
                 break;
